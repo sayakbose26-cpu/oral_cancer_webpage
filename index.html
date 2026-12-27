@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DeepMorph | Explainable Cancer AI</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="welcome">
+        <img class="w-logo" src="asset/logo.png" alt="DeepMorph logo">
+        <h1 class="w-name" aria-label="DeepMorph"><span aria-hidden="true" style="--i:0">D</span><span
+                aria-hidden="true" style="--i:1">e</span><span aria-hidden="true" style="--i:2">e</span><span
+                aria-hidden="true" style="--i:3">p</span><span aria-hidden="true" style="--i:4">M</span><span
+                aria-hidden="true" style="--i:5">o</span><span aria-hidden="true" style="--i:6">r</span><span
+                aria-hidden="true" style="--i:7">p</span><span aria-hidden="true" style="--i:8">h</span></h1>
+        <p>Explainable AI for oral cancer</p>
+        <button type="button" id="enterBtn">Enter lab</button>
+    </div>
+
+    <!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+    <div class="background">
+
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+     MAIN APP
+===================================================== -->
+
+    <div class="app">
+
+
+        <!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+        <header class="navbar">
+
+            <a href="#home" class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+
+                <div>
+                    <strong>DeepMorph</strong>
+                    <small>Explainable Cancer AI</small>
+                </div>
+
+            </a>
+
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i>Home</a>
+                <a href="#small-details" class="nav-link">Small Details</a>
+                <a href="#oral-tissue-atlas" class="nav-link">Oral Tissue Atlas</a>
+                <a href="#workflow" class="nav-link">Workflow</a>
+                <a href="#built-with-care" class="nav-link">Built with Care</a>
+                <a href="#detect" class="nav-link"><i class="fa-solid fa-microscope"></i>Detect</a>
+                <a href="#history" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i>History</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+
+
+            <div class="nav-right">
+
+                <div class="notification-wrap">
+
+                    <button class="icon-button" id="notificationBtn">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification" id="notificationDot"></span>
+                    </button>
+
+                </div>
+
+
+                <div class="profile-circle" id="profileBtn">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+            </div>
+
+
+            <!-- ================= PROFILE PANEL ================= -->
+
+            <div class="profile-overlay" id="profileOverlay"></div>
+
+            <div class="profile-panel" id="profilePanel">
+
+                <!-- Close button -->
+                <button class="profile-close" id="profileClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+
+                <!-- Profile Header -->
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <h2 id="profileName">
+                        DeepMorph User
+                    </h2>
+
+                    <p id="profileEmail">
+                        user@example.com
+                    </p>
+
+                </div>
+
+
+                <!-- Profile Information -->
+
+                <div class="profile-info">
+
+                    <div class="profile-item">
+
+                        <div class="profile-item-icon">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+
+                        <div>
+                            <span>Detection Status</span>
+                            <strong>AI Ready</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-item">
+
+                        <div class="profile-item-icon">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+
+                        <div>
+                            <span>Image Scans</span>
+                            <strong id="scanCount">0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-item">
+
+                        <div class="profile-item-icon">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+
+                        <div>
+                            <span>Last Activity</span>
+                            <strong id="lastActivity">
+                                No activity
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <!-- ================= NOTIFICATION PANEL ================= -->
+
+            <div class="notification-overlay" id="notificationOverlay"></div>
+
+            <div class="notification-panel" id="notificationPanel">
+
+                <button class="profile-close" id="notificationClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="notification-header">
+                    <h2>Notifications</h2>
+                    <p>Recent activity from your scans</p>
+                </div>
+
+                <div class="notification-list" id="notificationList">
+
+                    <div class="history-empty">
+                        <i class="fa-solid fa-bell-slash"></i>
+                        <p>No notifications yet.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+     HOME
+===================================================== -->
+
+        <section id="home" class="hero hero-editorial" aria-label="DeepMorph oral cancer research">
+            <div class="hero-photo-strip" aria-label="Oral health research photographs">
+                <figure class="hero-photo hero-photo-one">
+                    <img src="asset/ai-lab.jpg" alt="Researcher examining a sample in a laboratory">
+                    <figcaption>RESEARCH &amp; MICROSCOPY</figcaption>
+                </figure>
+                <figure class="hero-photo hero-photo-two">
+                    <img src="asset/oral-hero.jpg" alt="Oral tissue image used for educational research">
+                    <figcaption>ORAL TISSUE</figcaption>
+                </figure>
+                <figure class="hero-photo hero-photo-three">
+                    <img src="asset/slide-check.jpg" alt="Clinical oral health examination">
+                    <figcaption>CLINICAL AWARENESS</figcaption>
+                </figure>
+            </div>
+
+            <div class="hero-editorial-card">
+                <div class="hero-card-kicker"><span></span> DEEPMORPH · EXPLAINABLE MEDICAL AI</div>
+                <h1>Understanding Oral Cancer.<br><em>Exploring the role of AI.</em></h1>
+                <p>Explore oral tissue awareness, image-based research and explainable AI in one place. Upload an image
+                    to preview the analysis interface. This educational project is not a medical diagnosis.</p>
+                <div class="hero-card-actions">
+                    <a href="#detect" class="primary-button"><i class="fa-solid fa-microscope"></i> Start Detection <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-card-footnote"><span>01</span><span>RESEARCH · AWARENESS ·
+                        EXPLAINABILITY</span><span>DEEPMORPH</span></div>
+            </div>
+
+            <!-- Kept hidden so the existing Vision carousel logic and content remain available. -->
+            <div class="Vision-showcase legacy-vision" aria-hidden="true" hidden>
+                <img class="showcase-Vision" id="VisionImage" src="asset/slide-causes.jpg" alt="Causes">
+                <h2 id="VisionName">Causes</h2>
+                <p id="VisionDescription">Tobacco, areca nut (supari) and alcohol raise the risk.</p>
+                <button class="Vision-dot active" data-index="0"></button>
+                <button class="Vision-dot" data-index="1"></button>
+                <button class="Vision-dot" data-index="2"></button>
+                <span id="VisionCounter">01</span>
+            </div>
+        </section>
+
+        <!-- HOME PAGE FEATURE: editorial research overview -->
+        <section id="small-details" class="home-brief" aria-label="DeepMorph research overview">
+            <div class="brief-topline"><span>01 / THE RESEARCH</span><span>ORAL HEALTH · COMPUTER VISION · EXPLAINABLE
+                    AI</span></div>
+            <div class="brief-layout">
+                <div class="brief-heading">
+                    <span class="section-label">A CLOSER LOOK AT ORAL TISSUE</span>
+                    <h2>Small details.<br><em>Important signals.</em></h2>
+                </div>
+                <div class="brief-copy">
+                    <p>DeepMorph is an educational research interface exploring how computer vision can examine oral
+                        tissue images and make model attention easier to understand.</p>
+                    <a href="#detect" class="text-link">Explore the analysis workflow <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="brief-ribbon">
+                <span><i class="fa-solid fa-microscope"></i> TISSUE IMAGE INPUT</span>
+                <span><i class="fa-solid fa-brain"></i> MODEL-BASED ANALYSIS</span>
+                <span><i class="fa-solid fa-eye"></i> VISUAL EXPLANATION</span>
+                <span><i class="fa-solid fa-user-doctor"></i> CLINICAL REVIEW MATTERS</span>
+            </div>
+        </section>
+
+        <section id="oral-tissue-atlas" class="atlas-section" aria-label="Oral tissue atlas">
+            <div class="atlas-heading">
+                <div><span class="section-label">02 / ORAL TISSUE ATLAS</span>
+                    <h2>Where to look.<br><span>What to notice.</span></h2>
+                </div>
+                <p>Explore different areas of the mouth. These educational examples are intended to build awareness—not
+                    to diagnose a condition from an image.</p>
+            </div>
+            <div class="atlas-grid">
+                <button class="atlas-card atlas-feature" type="button" data-atlas="0">
+                    <img src="asset/oral-1.jpg" alt="Tongue tissue example"><span class="atlas-number">01</span><span
+                        class="atlas-card-label">TONGUE</span><span class="atlas-arrow"><i
+                            class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </button>
+                <button class="atlas-card" type="button" data-atlas="1"><img src="asset/oral-2.jpg"
+                        alt="Lip tissue example"><span class="atlas-number">02</span><span
+                        class="atlas-card-label">LIP</span><span class="atlas-arrow"><i
+                            class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+                <button class="atlas-card" type="button" data-atlas="2"><img src="asset/oral-3.jpg"
+                        alt="Inner cheek tissue example"><span class="atlas-number">03</span><span
+                        class="atlas-card-label">INNER CHEEK</span><span class="atlas-arrow"><i
+                            class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+                <button class="atlas-card" type="button" data-atlas="3"><img src="asset/oral-4.jpg"
+                        alt="Gum tissue example"><span class="atlas-number">04</span><span
+                        class="atlas-card-label">GUMS</span><span class="atlas-arrow"><i
+                            class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+                <button class="atlas-card" type="button" data-atlas="4"><img src="asset/oral-5.jpg"
+                        alt="Floor of mouth tissue example"><span class="atlas-number">05</span><span
+                        class="atlas-card-label">FLOOR OF MOUTH</span><span class="atlas-arrow"><i
+                            class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+                <button class="atlas-card" type="button" data-atlas="5"><img src="asset/oral-6.jpg"
+                        alt="Oral white patch example"><span class="atlas-number">06</span><span
+                        class="atlas-card-label">WHITE PATCH</span><span class="atlas-arrow"><i
+                            class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+            </div>
+            <div class="atlas-caption"><span class="atlas-caption-mark">FIELD NOTE</span>
+                <p id="atlasCaption">The tongue is one of the areas where a persistent sore, lump or unusual patch
+                    should be checked by a qualified professional.</p><span class="atlas-caption-count"
+                    id="atlasCount">01 / 06</span>
+            </div>
+        </section>
+
+        <section id="workflow" class="workflow-section" aria-label="How DeepMorph works">
+            <div class="workflow-intro"><span class="section-label">03 / THE WORKFLOW</span>
+                <h2>From image<br>to <span>insight.</span></h2>
+                <p>A clear, step-by-step view of the research workflow behind the interface.</p>
+            </div>
+            <div class="workflow-steps">
+                <article class="workflow-step"><span class="step-index">STEP 01</span>
+                    <div class="step-icon"><i class="fa-regular fa-image"></i></div>
+                    <h3>Provide an image</h3>
+                    <p>Select an oral tissue image in a supported format to begin the demonstration.</p><span
+                        class="step-line"></span>
+                </article>
+                <article class="workflow-step"><span class="step-index">STEP 02</span>
+                    <div class="step-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3>Model analysis</h3>
+                    <p>The connected computer-vision model processes the image and returns its output.</p><span
+                        class="step-line"></span>
+                </article>
+                <article class="workflow-step"><span class="step-index">STEP 03</span>
+                    <div class="step-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>Review the explanation</h3>
+                    <p>Where available, a Grad-CAM heatmap helps visualize image regions that influenced the model.</p>
+                    <span class="step-line"></span>
+                </article>
+            </div>
+        </section>
+
+        <section id="built-with-care" class="principles-section" aria-label="Research principles">
+            <div class="principles-title"><span class="section-label">04 / BUILT WITH CARE</span>
+                <h2>More than a prediction.</h2>
+                <p>Good research interfaces should make their limits as visible as their capabilities.</p>
+            </div>
+            <div class="principle-list">
+                <article><span>01</span>
+                    <div>
+                        <h3>Explainability</h3>
+                        <p>Visual explanations can help users inspect what influenced a model output.</p>
+                    </div><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </article>
+                <article><span>02</span>
+                    <div>
+                        <h3>Transparency</h3>
+                        <p>Demo mode and model-connected mode are clearly distinguished.</p>
+                    </div><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </article>
+                <article><span>03</span>
+                    <div>
+                        <h3>Human judgement</h3>
+                        <p>AI outputs are not a medical diagnosis or a replacement for professional assessment.</p>
+                    </div><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+     DETECT
+===================================================== -->
+
+        <section id="detect" class="section detect-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        AI IMAGE ANALYSIS
+                    </span>
+
+                    <h2>
+                        Analyze Tissue Image
+                    </h2>
+
+                    <p>
+                        Upload a clear image of oral tissue
+                        and let DeepMorph analyze it.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="detect-grid">
+
+
+                <!-- =========================================
+     UPLOAD SECTION
+     ========================================= -->
+
+                <div class="upload-card glass-card">
+
+                    <div class="upload-icon">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+
+                    <h2>
+                        Upload Tissue Image
+                    </h2>
+
+                    <p>
+                        Choose a PNG, JPG or WEBP image.
+                    </p>
+
+
+                    <label for="tissueImage" class="choose-image-btn">
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                        Choose Image
+
+                    </label>
+
+
+                    <input type="file" id="tissueImage" accept="image/png,image/jpeg,image/webp" hidden>
+
+
+                    <!-- Selected file name -->
+
+                    <div class="selected-file" id="selectedFile">
+
+                        No image selected
+
+                    </div>
+
+
+                    <button id="detectButton" class="detect-button" disabled>
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        Analyze Image
+
+                    </button>
+
+                </div>
+
+
+                <!-- =========================================
+     LIVE AI SCANNER
+========================================= -->
+
+                <div class="scanner-card glass-card">
+
+                    <!-- Header -->
+                    <div class="scanner-header">
+
+                        <div>
+                            <span class="scanner-label">
+                                LIVE SCANNER
+                            </span>
+
+                            <h2>
+                                AI Tissue Analysis
+                            </h2>
+                        </div>
+
+                        <div class="live-status">
+                            <span class="live-dot"></span>
+                            LIVE
+                        </div>
+
+                    </div>
+
+
+                    <!-- Scanner Area -->
+                    <div class="scanner-area" id="scannerArea">
+
+                        <!-- Animated Rings -->
+                        <div class="scanner-ring ring-one"></div>
+                        <div class="scanner-ring ring-two"></div>
+                        <div class="scanner-ring ring-three"></div>
+
+
+                        <!-- Image -->
+                        <div class="scan-image-container">
+
+                            <!-- Default image before upload -->
+                            <div class="scanner-placeholder" id="scannerPlaceholder">
+
+                                <i class="fa-solid fa-microscope"></i>
+
+                                <span>
+                                    Upload a tissue image
+                                </span>
+
+                            </div>
+
+
+                            <!-- Uploaded image -->
+                            <img id="uploadedTissue" class="uploaded-tissue" alt="Uploaded Tissue">
+
+                        </div>
+
+
+                        <!-- Scanner Line -->
+                        <div class="scanner-line" id="scannerLine">
+                        </div>
+
+
+                        <!-- Scan Status -->
+                        <div class="scan-status" id="scanStatus">
+
+                            Ready to analyze
+
+                        </div>
+
+
+                        <!-- Bottom line -->
+                        <div class="scanner-bottom-line"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- AI RESULT -->
+            <div class="analysis-result glass-card" id="analysisResult">
+
+                <div class="result-top">
+                    <div>
+                        <span class="result-label">AI ANALYSIS COMPLETE</span>
+                        <h2>Model Prediction</h2>
+                    </div>
+
+                    <span class="result-status">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Complete
+                    </span>
+                </div>
+
+
+                <div class="result-content">
+
+                    <div class="result-image-box">
+                        <img id="resultTissueImage" src="" alt="Analyzed Tissue">
+                    </div>
+
+                    <div class="result-details">
+
+                        <span class="result-small">PREDICTION (NOT A DIAGNOSIS)</span>
+
+                        <h3 id="resultDisease">
+                            Waiting for analysis
+                        </h3>
+
+                        <p id="resultDescription">Upload an image to see the model’s prediction.</p>
+
+                        <div class="result-confidence">
+
+                            <div>
+                                <span>AI Confidence</span>
+                                <strong id="resultConfidence">--</strong>
+                            </div>
+
+                            <div class="result-progress">
+                                <span id="resultProgress"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-content heat-row">
+                    <div class="frame"><img id="base" alt="Tissue with heatmap"><img id="heat" alt=""></div>
+                    <div>
+                        <h4>Grad-CAM heatmap</h4>
+                        <p>Warm colours mark regions that influenced the model. This is not proof of cancer.</p>
+                        <label>Strength <input type="range" id="opacity" min="0" max="100" value="55"></label>
+                    </div>
+                </div>
+                <div class="more-grid">
+                    <div class="more-card">
+                        <h4>📋 Scan details</h4>
+                        <p>File: <b id="dFile">-</b></p>
+                        <p>Image size: <b id="dSize">-</b></p>
+                        <p>Analyzed: <b id="dTime">-</b></p>
+                        <p>Mode: <b id="dMode">-</b></p>
+                    </div>
+                    <div class="more-card">
+                        <h4>🎨 Reading the heatmap</h4>
+                        <div class="legend"></div>
+                        <p class="ends"><span>Low influence</span><span>High influence</span></p>
+                        <p>Colour shows where the model focused. It does not measure cancer severity.</p>
+                    </div>
+                    <div class="more-card">
+                        <h4>🩺 Next steps</h4>
+                        <ul>
+                            <li>See a dentist or doctor for a sore or patch lasting over two weeks.</li>
+                            <li>A biopsy is needed to confirm oral cancer.</li>
+                            <li>Avoid tobacco and areca nut, and limit alcohol.</li>
+                        </ul>
+                    </div>
+                </div>
+                <button type="button" id="reportBtn" class="detect-button">Download report</button>
+
+            </div>
+        </section>
+
+
+
+        <!-- =====================================================
+     HISTORY
+===================================================== -->
+
+        <section id="history" class="section light-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        YOUR ACTIVITY
+                    </span>
+
+                    <h2>
+                        Detection History
+                    </h2>
+
+                    <p>
+                        View your previous image analysis
+                        detections and results.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="history-card glass-card">
+
+                <div class="history-top">
+
+                    <h3>
+                        Recent Detections
+                    </h3>
+
+                    <button id="clearHistory">
+                        Clear All
+                    </button>
+
+                </div>
+
+
+                <div id="historyList">
+
+                    <div class="history-empty">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        <p>
+                            No detections yet.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     ABOUT
+===================================================== -->
+
+        <section id="about" class="section about-section">
+
+            <div class="about-content">
+
+                <span class="section-label">
+                    ABOUT DeepMorph
+                </span>
+
+                <h2>
+                    Technology that helps
+                    <span>people understand.</span>
+                </h2>
+
+                <p>
+                    DeepMorph combines modern artificial intelligence
+                    with Grad-CAM heatmaps, so students can see why a model gave its answer.
+                </p>
+
+
+                <div class="about-features">
+
+                    <div>
+
+                        <i class="fa-solid fa-brain"></i>
+
+                        <span>
+                            AI Powered
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                        <span>
+                            Fast Detection
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <i class="fa-solid fa-mobile-screen"></i>
+
+                        <span>
+                            Easy To Use
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <span>
+                            Explainable
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-visual">
+
+                <div class="about-ring">
+
+                    <div class="about-Vision">
+                        🧬
+                    </div>
+
+                </div>
+
+                <div class="about-orbit"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     FEEDBACK
+===================================================== -->
+
+        <section class="feedback-section section">
+
+            <div class="feedback-card glass-card">
+
+                <div>
+
+                    <span class="section-label">
+                        YOUR OPINION
+                    </span>
+
+                    <h2>
+                        Help us improve DeepMorph.
+                    </h2>
+
+                    <p>
+                        Tell us about your experience.
+                    </p>
+
+                </div>
+
+
+                <form id="feedbackForm">
+
+                    <div class="stars" id="stars">
+
+                        <i data-rating="1" class="fa-regular fa-star"></i>
+
+                        <i data-rating="2" class="fa-regular fa-star"></i>
+
+                        <i data-rating="3" class="fa-regular fa-star"></i>
+
+                        <i data-rating="4" class="fa-regular fa-star"></i>
+
+                        <i data-rating="5" class="fa-regular fa-star"></i>
+
+                    </div>
+
+
+                    <textarea id="feedback" placeholder="Share your experience..." required></textarea>
+
+
+                    <button class="primary-button">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Submit Feedback
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     FOOTER
+===================================================== -->
+
+        <footer>
+
+            <div class="footer-logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+
+                <div>
+
+                    <strong>DeepMorph</strong>
+
+                    <small>
+                        Explainable Cancer AI
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 DeepMorph. All rights reserved.
+                </span>
+
+            </div>
+        </footer>
+
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
